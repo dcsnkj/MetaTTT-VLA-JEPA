@@ -1,0 +1,45 @@
+# MetaTTT Stage 1: RoboInter-Data RH20T contact experience bank.
+# Paths are relative to the repository root, so the same file works on the
+# Windows development machine and on the Linux/C500 checkout.  Run the loader
+# with the repository root as the working directory (or make the three paths
+# below absolute for your machine).
+datasets:
+  video_data:
+    dataset_py: metattt_phase_video
+    phase_manifest: robointer_contact_bank/rh20t_contact_phase_manifest.json
+    selection_file: robointer_contact_bank/related_train_selections.json
+    video_root: robointer_contact_bank
+
+    # New RoboInter adapter: decode primary + wrist MP4s as real views.
+    decoder: multi_view_opencv
+    view_names: [primary, wrist]
+    canonical_view: primary
+
+    # Match the current VLA-JEPA-MetaTTT experiment.
+    num_frames: 8
+    tubelet_size: 2
+    num_views: 2
+    decode_size: [256, 256]
+
+    # Contact micro-phase = [contact_frame-1, contact_frame+2) (3 frames).
+    # pre/post context are counted from the *phase span*, not from the contact
+    # frame: the planner builds [span.start-pre, span.end+post) and then samples
+    # exactly num_frames indices from that half-open interval.  With the 3-frame
+    # span the pair below realizes the documented window [c-4, c+4) as 8
+    # contiguous frames, so the annotated contact frame itself is sampled.
+    # (A 4/4 pair yields an 11-frame interval that is downsampled to 8 and skips
+    # the annotated contact frame; see docs/robointer_contact_bank_audit.md.)
+    pre_context_frames: 3
+    post_context_frames: 2
+    mask_mode: hard
+    soft_boundary_frames: 0
+    short_video_policy: error
+    tubelet_reduction: mean
+    strict_tubelets: true
+    retrieval_weight_mode: uniform
+    empty_target: error
+
+    per_device_batch_size: 4
+    num_workers: 4
+    shuffle: false
+    pin_memory: true

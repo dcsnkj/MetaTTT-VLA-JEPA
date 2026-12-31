@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "catalog_id": "stage1-libero-shifts-v1",
+  "registered_at": "2026-09-10T10:00:00+08:00",
+  "outcome_blind": true,
+  "post_selected": false,
+  "shifts": [
+    {
+      "shift_id": "dynamics-contact-open-hold-v1",
+      "family": "dynamics_contact_friction",
+      "description": "After the first observed target contact, send five zero-pose open-gripper actions to induce a bounded contact-dynamics failure.",
+      "causal_hypothesis": "Stable contact experience should be more useful than unrelated or anti-causal experience under a contact-loss intervention.",
+      "application_rule": "Arm only after a real target-contact observation; apply on the next five simulator steps at most once per episode.",
+      "expected_phase": "engage",
+      "contact_action_perturbation": {
+        "mode": "hold_open_after_contact",
+        "steps": 5
+      },
+      "visual_shift": {
+        "mode": "none"
+      },
+      "applies_identically_to_all_conditions": true
+    },
+    {
+      "shift_id": "camera-wrist-blackout-v1",
+      "family": "camera_viewpoint",
+      "description": "Replace the policy's wrist-camera RGB input with an all-black image while leaving agent-view RGB, simulator state, oracle observations, and executed actions unchanged.",
+      "causal_hypothesis": "Task-matched multi-view experience should remain more useful than unrelated or anti-causal experience under a missing wrist-camera signal.",
+      "application_rule": "Apply to every policy inference and action-safety closure from policy step zero; do not alter simulator observations or the phase monitor.",
+      "expected_phase": "any",
+      "contact_action_perturbation": {
+        "mode": "none",
+        "steps": 0
+      },
+      "visual_shift": {
+        "mode": "wrist_blackout"
+      },
+      "applies_identically_to_all_conditions": true
+    }
+  ]
+}

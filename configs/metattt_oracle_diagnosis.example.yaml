@@ -1,0 +1,39 @@
+# Privileged simulator diagnosis for the Stage-I oracle experiment.
+diagnostics:
+  backend: simulator_oracle
+  phase_names:
+    - approach
+    - pre_contact
+    - contact
+    - engage
+    - manipulate
+    - release
+    - post_condition
+  history_size: 12
+  pre_contact_distance: 0.08
+  object_motion_speed: 0.015
+  min_distance_progress: 0.01
+  min_task_progress: 0.02
+  risk_threshold: 0.65
+  confidence_threshold: 0.60
+  phase_timeouts:
+    approach: 12
+    pre_contact: 8
+    contact: 5
+    engage: 8
+    manipulate: 12
+    release: 8
+
+# Low confidence always means no update.  The oracle path intentionally does
+# not broaden to full-video training.  An accepted contact diagnosis exposes
+# exactly retrieval_phases: [contact].
+adapter:
+  suite: libero  # or robocasa
+  target_object: cup
+  object_label: cup
+  action_semantics: [grasp]
+  eef_position_key: robot0_eef_pos
+  object_position_key: cup_pos
+  object_velocity_key: cup_vel
+  gripper_qpos_key: robot0_gripper_qpos
+  gripper_closed_threshold: 0.035

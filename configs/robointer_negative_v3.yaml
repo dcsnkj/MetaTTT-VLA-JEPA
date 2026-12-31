@@ -1,0 +1,33 @@
+# V3 companion bank: related/contact and negative/noncontact pools share the
+# original video library, while negative selections explicitly target the
+# derived noncontact phase.
+datasets:
+  video_data:
+    dataset_py: metattt_phase_video
+    phase_manifest: robointer_negative_bank_v3/rh20t_negative_phase_manifest_v3.json
+    selection_file: robointer_negative_bank_v3/related_train_selections_v3.json
+    video_root: robointer_contact_bank
+
+    decoder: multi_view_opencv
+    view_names: [primary, wrist]
+    canonical_view: primary
+
+    num_frames: 8
+    tubelet_size: 2
+    num_views: 2
+    decode_size: [256, 256]
+
+    pre_context_frames: 3
+    post_context_frames: 2
+    mask_mode: hard
+    soft_boundary_frames: 0
+    short_video_policy: error
+    tubelet_reduction: mean
+    strict_tubelets: true
+    retrieval_weight_mode: uniform
+    empty_target: error
+
+    per_device_batch_size: 4
+    num_workers: 4
+    shuffle: false
+    pin_memory: true

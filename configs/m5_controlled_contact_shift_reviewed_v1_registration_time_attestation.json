@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "study_id": "m5-controlled-contact-shift-reviewed-bank-v1",
+  "registration_sha256": "c0026b90f1fdfc944c6b26507f339c1c8e54652b90bd0e84ad82420053a020b0",
+  "registration_file_sha256": "704416e66a20211cc23bcb41ef3945608787cdacb3bc628413749c2b1bf38467",
+  "registration_commit": "87b8c71f0ce320731e5883e63f7ebf1a56ba7692",
+  "authoritative_registered_at": "2026-09-10T00:15:11+08:00",
+  "superseded_declared_registered_at": "2026-09-10T00:35:00+08:00",
+  "correction_reason": "The registration JSON timestamp was a drafting-time transcription error. The immutable Git commit time is authoritative; no registered outcome existed when this attestation was created.",
+  "confirmed_before_outcomes": {
+    "checked_at": "2026-09-10T00:20:49+08:00",
+    "report_output_root_absent": true,
+    "study_status_root_absent": true,
+    "resource_wait_only": true,
+    "resource_wait_ready_observations": 0,
+    "resource_wait_not_ready_observations": 2,
+    "resource_wait_log": ".runtime/m5_registered_launchers/m5_controlled_shift_v1_wait.pre_attestation.log"
+  },
+  "registration_content_changed": false,
+  "unit_selection_changed": false,
+  "intervention_changed": false,
+  "execution_revision_changed": false
+}

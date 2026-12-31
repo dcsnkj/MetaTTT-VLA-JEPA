@@ -1,0 +1,8 @@
+# Real LIBERO resources already present on finn_cci_c500. Keep this file as a
+# read-only path template; LIBERO_CONFIG_PATH must point to a directory that
+# contains a copy named config.yaml.
+benchmark_root: /mnt/afs/zhengmingkai/raozf/benchmark/LIBERO-plus/libero/libero
+bddl_files: /root/ckx_liberoplus_cache/bddl_files
+init_states: /root/ckx_liberoplus_cache/init_files
+datasets: /mnt/afs/liwenhao/agent/<USER>/MetaTTT_learn/VLA-JEPA/.runtime/libero_datasets
+assets: /mnt/afs/zhengmingkai/raozf/benchmark/LIBERO-plus/libero/libero/assets

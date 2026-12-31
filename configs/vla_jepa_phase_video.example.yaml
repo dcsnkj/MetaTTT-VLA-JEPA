@@ -1,0 +1,34 @@
+# Merge this fragment into a VLA-JEPA training/adaptation config.
+# All phase spans use half-open [start_frame, end_frame) coordinates.
+datasets:
+  video_data:
+    dataset_py: metattt_phase_video
+    phase_manifest: /path/to/phase_manifest.json
+    selection_file: /path/to/retrieved_phase_selections.json
+    video_root: /path/to/video/library
+
+    # Must agree with framework.vj2_model and the target encoder.
+    num_frames: 8
+    tubelet_size: 2
+    # decoder=opencv keeps the legacy single-video/duplicated-view path.
+    # decoder=multi_view_opencv reads sibling primary/wrist MP4s, e.g. RoboInter.
+    decoder: opencv
+    view_names: [primary, wrist]
+    canonical_view: primary
+    num_views: 2
+    decode_size: [256, 256]
+
+    pre_context_frames: 8
+    post_context_frames: 4
+    mask_mode: hard
+    soft_boundary_frames: 0
+    short_video_policy: error
+    tubelet_reduction: mean
+    strict_tubelets: true
+    retrieval_weight_mode: uniform
+    empty_target: error
+
+    per_device_batch_size: 4
+    num_workers: 4
+    shuffle: false
+    pin_memory: true

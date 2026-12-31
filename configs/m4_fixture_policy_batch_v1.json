@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "m4_fixture_policy_batch_v1",
+  "selection_status": "frozen_before_execution",
+  "selection_basis": "The two non-drawer articulated fixtures already present in the 2026-09-05 fixture-resolution audit; neither learned-policy outcome has been observed.",
+  "claim_boundary": "Engineering coverage only. These No-TTT episodes are not a success-rate estimate and cannot establish a MetaTTT gain.",
+  "checkpoint_revision": "VLA-JEPA-LIBERO runtime checkpoint pinned by weights/download_manifest.json",
+  "action_seed": 7,
+  "init_state_id": 0,
+  "max_policy_steps": 250,
+  "units": [
+    {
+      "unit_id": "goal7-stove-init0-seed7",
+      "suite": "libero_goal",
+      "task_id": 7,
+      "instruction": "turn on the stove"
+    },
+    {
+      "unit_id": "libero90-35-microwave-init0-seed7",
+      "suite": "libero_90",
+      "task_id": 35,
+      "instruction": "open the microwave"
+    }
+  ]
+}

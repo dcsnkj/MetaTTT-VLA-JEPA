@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "catalog_id": "stage1-libero-shifts-v2-candidate",
+  "registered_at": "2026-09-11T09:24:00+08:00",
+  "outcome_blind": true,
+  "post_selected": false,
+  "shifts": [
+    {
+      "shift_id": "dynamics-stable-grasp-open-hold-20-v1",
+      "family": "dynamics_contact_friction",
+      "description": "After target contact and stable grasp have both been observed, send twenty zero-pose open-gripper actions under a 120-policy-step evaluation horizon to induce a bounded object-control failure.",
+      "causal_hypothesis": "Stable contact experience should be more useful than unrelated or anti-causal experience under a contact-loss intervention.",
+      "application_rule": "Arm only after real target contact and stable grasp have both been observed; apply on the next twenty simulator steps at most once per episode.",
+      "expected_phase": "manipulate",
+      "contact_action_perturbation": {
+        "mode": "hold_open_after_contact_and_stable_grasp",
+        "steps": 20
+      },
+      "evaluation_horizon_policy_steps": 120,
+      "calibration_provenance": {
+        "study_id": "stage1_shift_trigger_calibration_v1d",
+        "plan_sha256": "5bb1b6b099f43b8a4a7b76663beae0b7e6a5b5501ea64bada6fd9ae0055e37bf",
+        "status_sha256": "e20a53155bd365dd5e9b918dff53091c7802d95db398d3056abe37a4fc543ae6",
+        "summary_sha256": "8490243c901c8f19fe480e5b8037777d2fe0c5891a994d471866bd930c5d22b8"
+      },
+      "visual_shift": {
+        "mode": "none"
+      },
+      "applies_identically_to_all_conditions": true
+    },
+    {
+      "shift_id": "camera-wrist-blackout-v1",
+      "family": "camera_viewpoint",
+      "description": "Replace the policy's wrist-camera RGB input with an all-black image while leaving agent-view RGB, simulator state, oracle observations, and executed actions unchanged.",
+      "causal_hypothesis": "Task-matched multi-view experience should remain more useful than unrelated or anti-causal experience under a missing wrist-camera signal.",
+      "application_rule": "Apply to every policy inference and action-safety closure from policy step zero; do not alter simulator observations or the phase monitor.",
+      "expected_phase": "any",
+      "contact_action_perturbation": {
+        "mode": "none",
+        "steps": 0
+      },
+      "visual_shift": {
+        "mode": "wrist_blackout"
+      },
+      "applies_identically_to_all_conditions": true
+    }
+  ]
+}

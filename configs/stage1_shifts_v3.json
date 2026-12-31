@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "catalog_id": "stage1-libero-shifts-v3-calibrated",
+  "registered_at": "2026-09-11T16:05:00+08:00",
+  "outcome_blind": true,
+  "post_selected": false,
+  "shifts": [
+    {
+      "shift_id": "dynamics-stable-grasp-open-hold-20-v1",
+      "family": "dynamics_contact_friction",
+      "description": "After target contact and stable grasp have both been observed, send twenty zero-pose open-gripper actions under a 120-policy-step evaluation horizon to induce a bounded object-control failure.",
+      "causal_hypothesis": "Stable contact experience should be more useful than unrelated or anti-causal experience under a contact-loss intervention.",
+      "application_rule": "Arm only after real target contact and stable grasp have both been observed; apply on the next twenty simulator steps at most once per episode.",
+      "expected_phase": "manipulate",
+      "contact_action_perturbation": {
+        "mode": "hold_open_after_contact_and_stable_grasp",
+        "steps": 20
+      },
+      "evaluation_horizon_policy_steps": 120,
+      "calibration_provenance": {
+        "study_id": "stage1_shift_trigger_calibration_v1d",
+        "plan_sha256": "5bb1b6b099f43b8a4a7b76663beae0b7e6a5b5501ea64bada6fd9ae0055e37bf",
+        "status_sha256": "e20a53155bd365dd5e9b918dff53091c7802d95db398d3056abe37a4fc543ae6",
+        "summary_sha256": "8490243c901c8f19fe480e5b8037777d2fe0c5891a994d471866bd930c5d22b8"
+      },
+      "visual_shift": {
+        "mode": "none"
+      },
+      "applies_identically_to_all_conditions": true
+    },
+    {
+      "shift_id": "camera-wrist-darken-76-v1",
+      "family": "camera_viewpoint",
+      "description": "Darken the policy's wrist-camera RGB input by 76 percent using deterministic integer scaling while leaving agent-view RGB, simulator state, oracle observations, and executed actions unchanged.",
+      "causal_hypothesis": "Task-matched multi-view experience should be more useful than unrelated or anti-causal experience under a severely degraded wrist-camera signal.",
+      "application_rule": "At every policy inference and action-safety closure from policy step zero, replace each wrist RGB channel x with floor(24*x/100); do not alter simulator observations or the phase monitor.",
+      "expected_phase": "any",
+      "contact_action_perturbation": {
+        "mode": "none",
+        "steps": 0
+      },
+      "evaluation_horizon_policy_steps": 120,
+      "calibration_provenance": {
+        "study_id": "stage1_camera_shift_trigger_calibration_v1f",
+        "plan_sha256": "808eae999652b429ddf65dcf41cb19d5cbc5bd3901729b834b3df21054afaf22",
+        "status_sha256": "f80953e9031209120fbe5a3caa598fe9c07b8a48e046d7bfa5dc14c2d159fa59",
+        "summary_sha256": "67de8a150a310dc97967f84fd38b4877723ade1ab55fe30d35bdf5a68116ebab"
+      },
+      "visual_shift": {
+        "mode": "wrist_darken_76"
+      },
+      "applies_identically_to_all_conditions": true
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "registration_id": "m5-contact-open-paired-v2",
+  "registered_at": "2026-09-06T13:23:02+08:00",
+  "purpose": "Repeat the full five-condition contact-triggered engineering pair with a preregistered non-degenerate matched-random mask after v1 exposed exact random/correct mask identity. This is mechanism validation, not an unbiased success-rate experiment.",
+  "selection_policy": {
+    "outcome_blind_within_v2": true,
+    "execute_all_conditions": true,
+    "stop_after_first_condition": false,
+    "reuse_v1_reports_allowed": false,
+    "phase_relabeling_allowed": false,
+    "full_video_fallback_allowed": false,
+    "paper_statistics_eligible": false,
+    "benefit_claim_allowed": false,
+    "selection_note": "The task/init/seed, intervention and model settings remain fixed. Random-token seed 7 was selected before any v2 rollout using only the frozen correct mask [0,0.5,1] on both training rows: it is the smallest non-negative seed whose overlap is at most 0.5 on every row. It produces [1,0.5,0] and [0.5,1,0], preserving mass 1.5 while yielding overlap [0.5,0.5]. No v2 outcome informed this choice."
+  },
+  "frozen_inputs": {
+    "base_code_revision": "8e1060ab22de7189a7b7024fca3e8ea7db125d61",
+    "checkpoint_path": "/mnt/afs/liwenhao/agent/<USER>/MetaTTT_learn/weights/runtime/VLA-JEPA-LIBERO/checkpoints/VLA-JEPA-LIBERO.pt",
+    "checkpoint_huggingface_revision": "db32b4a4457c39921869f667ac76cf8a8fc39da8",
+    "checkpoint_bytes": 6163579855,
+    "phase_bank_dir": ".runtime/m3_libero_phase_bank_v1",
+    "phase_bank_manifest_sha256": "13da9d0b0baa895fc0a30044b33dadaae9975f639557542de6679f3b9c73e7d7",
+    "phase_bank_embeddings_sha256": "ae465590efbde10892c6d0e6e3dea6757b595abf99c40f1fbaca2bce8f35b3fc",
+    "runtime_config": "configs/metattt_adaptation.example.yaml",
+    "runtime_config_sha256": "bd96cc04b729a3eab225f19e7542675e2ace4fa38dfc8d6f3a4a8dbeefb34989",
+    "suite": "libero_goal",
+    "task_id": 9,
+    "task": "put_the_wine_bottle_on_the_rack",
+    "init_state_id": 0,
+    "action_seed": 7,
+    "expected_phase": "contact",
+    "wrong_phase_name": "pre_contact",
+    "retrieval_top_k": 3,
+    "validation_video_count": 1,
+    "query_frames": 8,
+    "update_steps": 3,
+    "learning_rate": 0.00001,
+    "random_token_seed": 7,
+    "random_mask_expected": [
+      [1.0, 0.5, 0.0],
+      [0.5, 1.0, 0.0]
+    ],
+    "random_reference_overlap_expected": [0.5, 0.5],
+    "max_policy_steps": 180,
+    "allow_no_trigger": true,
+    "contact_perturbation": "hold_open_after_contact",
+    "contact_perturbation_steps": 5,
+    "contact_perturbation_activation": "once_after_first_observed_real_target_contact",
+    "perturbed_simulator_action": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0],
+    "oracle_config_unchanged": true
+  },
+  "conditions": [
+    {
+      "condition": "no_ttt",
+      "output_dir": ".runtime/m5_contact_open_paired_v2/no_ttt"
+    },
+    {
+      "condition": "correct_phase",
+      "output_dir": ".runtime/m5_contact_open_paired_v2/correct_phase"
+    },
+    {
+      "condition": "full_video",
+      "output_dir": ".runtime/m5_contact_open_paired_v2/full_video"
+    },
+    {
+      "condition": "wrong_phase",
+      "output_dir": ".runtime/m5_contact_open_paired_v2/wrong_phase"
+    },
+    {
+      "condition": "same_count_random",
+      "output_dir": ".runtime/m5_contact_open_paired_v2/same_count_random"
+    }
+  ],
+  "acceptance_checks": {
+    "all_five_reports_required": true,
+    "all_report_revisions_must_equal_execution_commit": true,
+    "shared_experiment_lock_required": true,
+    "shared_pre_trigger_policy_and_executed_actions_required": true,
+    "runtime_perturbation_must_match_lock": true,
+    "accepted_trigger_requires_phase": "contact",
+    "matched_token_controls_required": true,
+    "random_mask_must_not_equal_correct_phase_mask": true,
+    "random_overlap_must_equal_preregistered_value": true,
+    "transaction_commit_xor_rollback_for_adapting_conditions": true,
+    "fresh_chunk_after_commit_required": true,
+    "interpretation": "Passing the strict paired audit establishes engineering comparability only. The selected controlled unit and three-video non-independent bank cannot support a MetaTTT gain claim."
+  }
+}

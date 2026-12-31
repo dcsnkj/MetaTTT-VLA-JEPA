@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "registration_id": "m5-contact-search-batch-v2",
+  "registered_at": "2026-09-06T11:25:41+08:00",
+  "purpose": "Engineering search on unseen init-state 1 units for a natural accepted contact-stage diagnosis; not a success-rate comparison.",
+  "selection_policy": {
+    "outcome_blind": true,
+    "execute_all_runs": true,
+    "stop_after_first_contact_trigger": false,
+    "phase_relabeling_allowed": false,
+    "full_video_fallback_allowed": false,
+    "paper_statistics_eligible": false,
+    "selection_note": "Reuse batch-v1 tasks with previously unrun init state 1 after batch v1 completed; outcomes for these units were unknown at registration."
+  },
+  "frozen_inputs": {
+    "base_code_revision": "ff72f82587835dda515e2d120560a70716418460",
+    "checkpoint_path": "/mnt/afs/liwenhao/agent/<USER>/MetaTTT_learn/weights/runtime/VLA-JEPA-LIBERO/checkpoints/VLA-JEPA-LIBERO.pt",
+    "checkpoint_huggingface_revision": "db32b4a4457c39921869f667ac76cf8a8fc39da8",
+    "checkpoint_bytes": 6163579855,
+    "phase_bank_dir": ".runtime/m3_libero_phase_bank_v1",
+    "phase_bank_manifest_sha256": "13da9d0b0baa895fc0a30044b33dadaae9975f639557542de6679f3b9c73e7d7",
+    "phase_bank_embeddings_sha256": "ae465590efbde10892c6d0e6e3dea6757b595abf99c40f1fbaca2bce8f35b3fc",
+    "runtime_config": "configs/metattt_adaptation.example.yaml",
+    "runtime_config_sha256": "bd96cc04b729a3eab225f19e7542675e2ace4fa38dfc8d6f3a4a8dbeefb34989",
+    "condition": "correct_phase",
+    "expected_phase": "contact",
+    "wrong_phase_name": "pre_contact",
+    "retrieval_top_k": 3,
+    "validation_video_count": 1,
+    "query_frames": 8,
+    "update_steps": 3,
+    "learning_rate": 0.00001,
+    "random_token_seed": 107,
+    "max_policy_steps": 250,
+    "allow_no_trigger": true
+  },
+  "runs": [
+    {
+      "run_id": "spatial1-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 1,
+      "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial2-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 2,
+      "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial3-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial5-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 5,
+      "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial6-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 6,
+      "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial8-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 8,
+      "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "spatial9-init1-seed7",
+      "suite": "libero_spatial",
+      "task_id": 9,
+      "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "object1-init1-seed7",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "object2-init1-seed7",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "init_state_id": 1,
+      "action_seed": 7
+    },
+    {
+      "run_id": "object3-init1-seed7",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "init_state_id": 1,
+      "action_seed": 7
+    }
+  ]
+}

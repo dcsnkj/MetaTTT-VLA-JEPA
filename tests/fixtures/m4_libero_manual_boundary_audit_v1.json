@@ -1,0 +1,71 @@
+{
+  "schema_version": "metattt.boundary_audit.v1",
+  "boundary_tolerance": 1,
+  "provenance": {
+    "annotation_method": "manual_visual_review",
+    "annotator": "Codex visual review",
+    "annotation_date": "2026-09-05",
+    "independent_human_verified": false,
+    "oracle_trace_known_before_annotation": true,
+    "reference_labels_generated_from_oracle": false,
+    "paper_use_status": "requires_independent_human_verification",
+    "scope": "Preliminary visual reference labels for engineering audit only. RGB frames were reviewed with prior knowledge of the oracle trace; the labels must not be described as blinded or independent human ground truth."
+  },
+  "episodes": [
+    {
+      "episode_id": "real-libero_spatial-0-init-0",
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "init_state_id": 0,
+      "capture_path": ".runtime/m4_boundary_review_v1/spatial_0/capture.json",
+      "capture_sha256": "3d9f5d4fea243f0da1f2df146d2335c68fb3de60cff4cc42e3ec51ca6c4f01db",
+      "evaluation_window": {
+        "start_step": 32,
+        "end_step": 40
+      },
+      "reference_segments": [
+        {"phase": "approach", "start_step": 32, "end_step": 34},
+        {"phase": "pre_contact", "start_step": 34, "end_step": 37},
+        {"phase": "contact", "start_step": 37, "end_step": 40}
+      ],
+      "review_notes": "The gripper visibly closes on the bowl at step 37. Only the transition neighborhood is annotated; frames before step 32 are outside this audit window."
+    },
+    {
+      "episode_id": "real-libero_object-0-init-0",
+      "suite": "libero_object",
+      "task_id": 0,
+      "init_state_id": 0,
+      "capture_path": ".runtime/m4_boundary_review_v1/object_0/capture.json",
+      "capture_sha256": "5edfa28f2fced07b8f158c83e8387653d183443e64975adcadb43cb3e4d673a9",
+      "evaluation_window": {
+        "start_step": 40,
+        "end_step": 49
+      },
+      "reference_segments": [
+        {"phase": "approach", "start_step": 40, "end_step": 43},
+        {"phase": "pre_contact", "start_step": 43, "end_step": 46},
+        {"phase": "contact", "start_step": 46, "end_step": 47},
+        {"phase": "engage", "start_step": 47, "end_step": 49}
+      ],
+      "review_notes": "Visual near-target entry is around step 43, whereas the oracle enters pre_contact at step 34. The discrepancy is retained rather than aligned to the oracle."
+    },
+    {
+      "episode_id": "real-libero_goal-1-init-0",
+      "suite": "libero_goal",
+      "task_id": 1,
+      "init_state_id": 0,
+      "capture_path": ".runtime/m4_boundary_review_v1/goal_1/capture.json",
+      "capture_sha256": "24d38b709ea19ded3a71f6cb2d32b25028508a346ceffb31646eb374d5848528",
+      "evaluation_window": {
+        "start_step": 27,
+        "end_step": 35
+      },
+      "reference_segments": [
+        {"phase": "approach", "start_step": 27, "end_step": 29},
+        {"phase": "pre_contact", "start_step": 29, "end_step": 32},
+        {"phase": "contact", "start_step": 32, "end_step": 35}
+      ],
+      "review_notes": "The capture stops while contact remains open. The final annotated frames are contact, not a fabricated engage or manipulate segment."
+    }
+  ]
+}

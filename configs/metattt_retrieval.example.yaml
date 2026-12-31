@@ -1,0 +1,38 @@
+# Exact-index defaults for the M3 phase retrieval core. Embeddings are produced
+# offline by a V-JEPA2-compatible encoder and referenced from phase-span
+# metadata. The primary method requires phase-specific embeddings; setting
+# require_phase_specific to false is reserved for the coarse video baseline.
+metattt:
+  retrieval:
+    top_k: 4
+    min_quality: 0.50
+    min_phase_confidence: 0.70
+    require_object_overlap: false
+    require_action_overlap: false
+    missing_phase: empty
+
+    # Null keeps the exact deterministic search used for scientific reference.
+    # Set only when a bound FAISS backend has been built and report candidate
+    # recall separately; a small pool can drop relevant videos before filters.
+    visual_candidate_pool_size: null
+
+    diversity:
+      weight: 0.10
+      fields: [scene_id, subject_id]
+      max_per_group: 1
+
+    weights:
+      visual: 1.00
+      semantic: 0.25
+      object: 0.25
+      action: 0.25
+      phase_confidence: 0.20
+      failure: 0.20
+      capability: 0.20
+      quality: 0.10
+      domain_penalty: 0.20
+
+    embeddings:
+      require_phase_specific: true
+      cache_file: null
+      faiss_directory: null
